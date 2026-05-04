@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Price Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 20px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .small {
+      margin-top: 10px;
+      font-size: 14px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Calculator</h2>
+  <p>Adds 7.5% → ÷ 65%</p>
+
+  <input id="input" placeholder="Enter total" oninput="calc()" />
+
+  <div class="result" id="result">$0.00</div>
+  <div class="small" id="details"></div>
+</div>
+
+<script>
+function calc() {
+  let val = parseFloat(document.getElementById("input").value);
+  if (isNaN(val)) {
+    document.getElementById("result").innerText = "$0.00";
+    document.getElementById("details").innerText = "";
+    return;
+  }
+
+  let taxed = val * 1.075;
+  let final = taxed / 0.65;
+
+  document.getElementById("result").innerText = "$" + final.toFixed(2);
+  document.getElementById("details").innerText =
+    "Tax: $" + (val * 0.075).toFixed(2) +
+    " | With Tax: $" + taxed.toFixed(2);
+}
+</script>
+
+</body>
+</html>
